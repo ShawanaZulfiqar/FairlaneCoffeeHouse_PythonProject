@@ -6,8 +6,8 @@ import streamlit as st
 
 import database as db
 
-st.set_page_config(page_title="Fairlane Coffee House", page_icon="☕", layout="wide")
 st.set_page_config(page_title="Fairlane Coffee House", page_icon="assets/logo_icon.png", layout="wide")
+st.logo("assets/logo.png", size="large", icon_image="assets/logo_icon.png")
 TZ = ZoneInfo("America/Detroit")
 
 # ---------------- business data ----------------
