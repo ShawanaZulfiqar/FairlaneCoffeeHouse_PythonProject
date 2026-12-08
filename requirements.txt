@@ -1,0 +1,8 @@
+streamlit
+pymongo
+certifi
+bcrypt
+pandas
+altair
+pypdf
+python-docx
