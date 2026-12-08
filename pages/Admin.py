@@ -5,6 +5,7 @@ import streamlit as st
 import database as db
 
 st.set_page_config(page_title="Admin", page_icon="🔐", layout="wide")
+st.logo("assets/logo.png", size="large", icon_image="assets/logo_icon.png")
 st.title("🔐 Admin")
 
 ROLES = ["Admin", "Staff", "Students", "Customers"]

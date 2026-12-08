@@ -7,7 +7,7 @@ import marketing_ai
 import production_ai
 
 st.set_page_config(page_title="Advanced AI Features", page_icon="🚀", layout="wide")
-
+st.logo("assets/logo.png", size="large", icon_image="assets/logo_icon.png")
 STAFF_ROLES = {"Admin", "Staff"}
 user = st.session_state.get("user")
 is_staff = bool(user) and user.get("role") in STAFF_ROLES

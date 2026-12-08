@@ -2,6 +2,8 @@ import bcrypt
 import streamlit as st
 import database as db
 
+st.logo("assets/logo.png", size="large", icon_image="assets/logo_icon.png")
+
 st.title("Account")
 
 user = st.session_state.get("user")
