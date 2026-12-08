@@ -7,7 +7,7 @@ import production_ai
 
 st.set_page_config(page_title="Advanced AI Features", page_icon="🚀", layout="wide")
 
-STAFF_ROLES = {"Faculty", "Staff"}
+STAFF_ROLES = {"Admin", "Staff"}
 user = st.session_state.get("user")
 is_staff = bool(user) and user.get("role") in STAFF_ROLES
 

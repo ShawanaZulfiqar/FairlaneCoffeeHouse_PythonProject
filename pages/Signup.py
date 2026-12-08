@@ -17,7 +17,7 @@ else:
     # ---------- Sign Up ----------
     with st.expander(":green[Not registered yet? Sign Up here to be a registered user]"):
         st.subheader(":green[Sign Up]")
-        role = st.selectbox("Choose Your Role", ["Students", "Faculty", "Staff", "Customers"])
+        role = st.selectbox("Choose Your Role", ["Students", "Customers"])
         c1, c2 = st.columns(2)
         first = c1.text_input("First Name")
         last = c2.text_input("Last Name")

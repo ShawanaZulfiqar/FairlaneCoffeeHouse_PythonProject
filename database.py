@@ -78,7 +78,7 @@ def get_all_offers():
 def redeem_offer(code):
     get_db()["offers"].update_one({"code": code}, {"$set": {"redeemed": True,
                                                             "redeemed_at": datetime.now()}})
-    
+
 
 # ---------- HR: employees & schedules ----------
 def insert_employee(doc):
@@ -121,3 +121,16 @@ def get_resume(app_id):
 def update_application(app_id, fields):
     get_db()["applications"].update_one({"app_id": app_id},
                                         {"$set": {**fields, "updated_at": datetime.now()}})
+
+
+# ---------- admin: manage user accounts ----------
+def get_all_users():
+    return list(users().find({}, {"_id": 0, "password": 0}).sort("date_joined", -1))
+
+
+def update_role(username, role):
+    users().update_one({"username": username}, {"$set": {"role": role}})
+
+
+def delete_user(username):
+    users().delete_one({"username": username})
