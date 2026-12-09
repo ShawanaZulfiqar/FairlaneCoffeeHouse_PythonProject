@@ -6,3 +6,4 @@ pandas
 altair
 pypdf
 python-docx
+openai

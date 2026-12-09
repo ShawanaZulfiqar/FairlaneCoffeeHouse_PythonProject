@@ -6,6 +6,7 @@ import uuid
 import pandas as pd
 import streamlit as st
 
+import ai_client
 import database as db
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -65,21 +66,14 @@ def screen_resume(text, position, days, start, end):
                f"{f', about {exp_years} years of experience' if exp_years else ''}, "
                f"available {len(days)} days{' including weekends' if weekend else ''}.")
 
-    try:
-        key = st.secrets.get("OPENAI_API_KEY")
-    except Exception:
-        key = None
-    if key and text.strip():
+    if ai_client.ai_enabled() and text.strip():
         try:
-            from openai import OpenAI
-            resp = OpenAI(api_key=key).chat.completions.create(
-                model="gpt-4o-mini", temperature=0.3,
-                messages=[{"role": "user", "content":
-                           f"In 2 sentences, summarize this applicant's fit for a {position} job at a "
-                           f"coffee house, naming one strength and one gap.\n\nResume:\n{text[:6000]}"}])
-            summary = resp.choices[0].message.content.strip()
+            summary = "(Gemini) " + ai_client.ask(
+                f"In 2 sentences, summarize this applicant's fit for a {position} job at a "
+                f"coffee house, naming one strength and one gap.\n\nResume:\n{text[:6000]}")
         except Exception:
             pass
+
     return {"score": score, "skills_score": skills, "experience_score": experience,
             "availability_score": availability, "skills_found": found, "years": exp_years,
             "label": label, "ai_summary": summary}

@@ -2,6 +2,7 @@ import streamlit as st
 
 import analytics_ai
 import careers_ai
+import chatbot_ai
 import hr_ai
 import marketing_ai
 import production_ai
@@ -74,9 +75,11 @@ if is_staff:
         "HR Mgmt": lambda: hr_ai.render(user, is_staff),
         "Productions": lambda: production_ai.render(user, is_staff),
         "Innovative Business Models": innovative_business_models,
+        "FairlaneGPT": lambda: chatbot_ai.render(user),
     }
 else:  # Students, Customers, and visitors who aren't logged in
     TABS = {
+        "FairlaneGPT": lambda: chatbot_ai.render(user),
         "My Rewards": lambda: marketing_ai.render(user, is_staff),
         "Track My Order": lambda: production_ai.render(user, is_staff),
         "Careers": lambda: careers_ai.apply_view(user),

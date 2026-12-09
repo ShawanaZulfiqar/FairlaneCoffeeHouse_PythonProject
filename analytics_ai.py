@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 import database as db
+import ai_client
 from demo_data import MENU, demo_orders
 
 CLASS_COLORS = {"Star": "#2e7d32", "Plowhorse": "#1f77b4", "Puzzle": "#fb8c00", "Dog": "#e53935"}
@@ -92,17 +93,14 @@ def write_insights(menu, pairs, li):
     except Exception:
         key = None
     if key:
-        try:
-            from openai import OpenAI
-            resp = OpenAI(api_key=key).chat.completions.create(
-                model="gpt-4o-mini", temperature=0.5,
-                messages=[{"role": "user", "content":
-                           "You are a coffee shop business analyst. Write 4 short, specific action bullets "
-                           "for the manager of Fairlane Coffee House from these results:\n" +
-                           json.dumps(facts, default=str)}])
-            return resp.choices[0].message.content
-        except Exception:
-            pass
+        if ai_client.ai_enabled():
+            try:
+                return "🤖 *Written by Google Gemini from the results above*\n\n" + ai_client.ask(
+                    "You are a coffee shop business analyst. Write 4 short, specific action bullets "
+                    "(markdown, with numbers) for the manager of Fairlane Coffee House from these results:\n"
+                    + json.dumps(facts, default=str))
+            except Exception:
+                pass
     bullets = []
     if stars:
         bullets.append(f"⭐ **{', '.join(stars)}** drive the business. Keep them at the top of the menu "

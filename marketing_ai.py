@@ -7,6 +7,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import ai_client
 import database as db
 from demo_data import demo_orders
 
@@ -62,21 +63,14 @@ def write_offer(row):
     name = row["customer"].replace("demo_", "").title()
     fav, seg = row["favorite"], row["segment"]
     discount = {"Lost": 50, "At Risk": 30, "Occasional": 20, "New": 15}.get(seg, 0)
-    try:
-        key = st.secrets.get("OPENAI_API_KEY")
-    except Exception:
-        key = None
-    if key:
+    if ai_client.ai_enabled():
         try:
-            from openai import OpenAI
             offer_text = f"{discount}% off their favorite" if discount else "double loyalty points this week"
             prompt = (f"Write a warm 2-sentence personalized offer from Fairlane Coffee House to "
                       f"{name}. Segment: {seg}. Favorite drink: {fav}. Visits: {row['visits']}. "
-                      f"Days since last visit: {row['days_since_visit']}. Offer: {offer_text}.")
-            resp = OpenAI(api_key=key).chat.completions.create(
-                model="gpt-4o-mini", temperature=0.8,
-                messages=[{"role": "user", "content": prompt}])
-            return resp.choices[0].message.content.strip(), discount
+                      f"Days since last visit: {row['days_since_visit']}. Offer: {offer_text}. "
+                      f"Reply with only the message, no quotes.")
+            return ai_client.ask(prompt), discount
         except Exception:
             pass
     templates = {
